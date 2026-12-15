@@ -5,3 +5,13 @@ build/
 .flutter-plugins-dependencies
 .pub-cache/
 .env
+.DS_Store
+.idea/
+*.iml
+.metadata
+android/.gradle/
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+android/app/debug/
+android/app/profile/
+android/app/release/

@@ -4,6 +4,7 @@ class FabricProduct {
   const FabricProduct({required this.id, required this.name, required this.description,
     required this.category, required this.material, required this.price, required this.unit,
     required this.imageUrl, required this.status, required this.manufacturerName});
+
   factory FabricProduct.fromJson(Map<String,dynamic> j) {
     final maker = j['manufacturer'];
     return FabricProduct(

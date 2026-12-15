@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21762" targetRuntime="iOS.CocoaTouch" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES">
+<scenes><scene sceneID="LaunchScene"><objects><viewController id="LaunchVC" sceneMemberID="viewController"><view key="view" contentMode="scaleToFill" id="LaunchView"><rect key="frame" x="0.0" y="0.0" width="414" height="896"/><color key="backgroundColor" red="0.42" green="0.31" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></view></viewController><placeholder placeholderIdentifier="IBFirstResponder" id="FirstResponder" sceneMemberID="firstResponder"/></objects></scene></scenes>
+</document>

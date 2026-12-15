@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'screens/role_selection_screen.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const FabricHubApp());
 }
+
 class FabricHubApp extends StatelessWidget {
   const FabricHubApp({super.key});
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'FabricHub',
