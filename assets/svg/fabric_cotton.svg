@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="cotBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="20" fill="url(#cotBg)"/>
+  <g stroke="#2563EB" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round">
+    <line x1="20" y1="28" x2="100" y2="28"/>
+    <line x1="20" y1="48" x2="100" y2="48"/>
+    <line x1="20" y1="68" x2="100" y2="68"/>
+    <line x1="20" y1="88" x2="100" y2="88"/>
+  </g>
+  <g stroke="#1D4ED8" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round">
+    <line x1="30" y1="20" x2="30" y2="100"/>
+    <line x1="50" y1="20" x2="50" y2="100"/>
+    <line x1="70" y1="20" x2="70" y2="100"/>
+    <line x1="90" y1="20" x2="90" y2="100"/>
+  </g>
+  <circle cx="60" cy="60" r="18" fill="#FFFFFF" fill-opacity="0.85"/>
+  <circle cx="54" cy="57" r="7" fill="#93C5FD"/>
+  <circle cx="66" cy="57" r="7" fill="#60A5FA"/>
+  <circle cx="60" cy="66" r="7" fill="#3B82F6"/>
+</svg>

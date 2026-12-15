@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fhGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="fhRibbon" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#fhGrad)"/>
+  <path d="M18 22C18 19.7909 19.7909 18 22 18H44C46.2091 18 48 19.7909 48 22V24C48 26.2091 46.2091 28 44 28H24V34H40C42.2091 34 44 35.7909 44 38V40C44 42.2091 42.2091 44 40 44H24V46C24 47.1046 23.1046 48 22 48H20C18.8954 48 18 47.1046 18 46V22Z" fill="url(#fhRibbon)"/>
+  <path d="M18 28H48M18 34H24M32 18V28M32 34V44" stroke="#4F46E5" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="44" cy="42" r="4" fill="#A5B4FC"/>
+</svg>

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'screens/role_selection_screen.dart';
+import 'services/marketplace_service.dart';
+import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await MarketplaceService.instance.init();
   runApp(const FabricHubApp());
 }
 
@@ -11,13 +14,9 @@ class FabricHubApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'FabricHub',
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6B4EFF)),
-      useMaterial3: true,
-      scaffoldBackgroundColor: const Color(0xFFF7F7FB),
-    ),
-    home: const RoleSelectionScreen(),
-  );
+        title: 'FabricHub',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        home: const RoleSelectionScreen(),
+      );
 }

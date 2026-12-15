@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="silkBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <linearGradient id="silkWave" x1="10" y1="20" x2="110" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#9333EA" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="20" fill="url(#silkBg)"/>
+  <path d="M12 46C32 24 54 66 78 40C92 25 104 30 112 36V96C112 102.6 106.6 108 100 108H20C15.6 108 12 104.4 12 100V46Z" fill="url(#silkWave)"/>
+  <path d="M12 66C36 46 60 88 86 60C98 48 106 52 112 58V100C112 104.4 108.4 108 104 108H16C13.8 108 12 106.2 12 104V66Z" fill="#DB2777" fill-opacity="0.28"/>
+  <path d="M24 38C44 26 62 50 86 30" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+</svg>

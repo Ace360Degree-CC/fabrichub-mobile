@@ -1,65 +1,210 @@
 import 'package:flutter/material.dart';
-import '../services/demo_auth_service.dart';
-import 'demo_home_screen.dart';
-import 'login_screen.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../services/session_service.dart';
+import '../theme/app_theme.dart';
+import 'home_screen.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
   const RoleSelectionScreen({super.key});
 
-  void _openDemo(BuildContext context, String role) {
-    final user = DemoAuthService.userForRole(role);
-    Navigator.pushReplacement(context, MaterialPageRoute(
-      builder: (_) => DemoHomeScreen(user: user),
-    ));
+  void _openWorkspace(BuildContext context, String role) {
+    final user = SessionService.userForRole(role);
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => HomeScreen(user: user)),
+    );
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(child: Center(child: SingleChildScrollView(
-      padding: const EdgeInsets.all(22),
-      child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Icon(Icons.local_mall, size: 62, color: Color(0xFF6B4EFF)),
-          const SizedBox(height: 10),
-          const Text('FabricHub', textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
-          const Text('Explore the fabric marketplace', textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black54)),
-          const SizedBox(height: 28),
-          const Text('Choose how you want to continue',
-            textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 17)),
-          const SizedBox(height: 16),
-          _roleCard(context, Icons.shopping_bag_outlined, 'Continue as Customer',
-            'Browse fabrics, search products and send enquiries.', () => _openDemo(context, 'customer')),
-          _roleCard(context, Icons.factory_outlined, 'Continue as Manufacturer',
-            'Create listings, edit products and manage enquiries.', () => _openDemo(context, 'manufacturer')),
-          _roleCard(context, Icons.admin_panel_settings_outlined, 'Continue as Admin',
-            'Review submissions and approve or reject products.', () => _openDemo(context, 'admin')),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
-            icon: const Icon(Icons.lock_outline), label: const Padding(
-              padding: EdgeInsets.all(13), child: Text('Normal Login — Laravel API')),
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 540),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        'assets/svg/fabrichub_logo.svg',
+                        width: 48,
+                        height: 48,
+                      ),
+                      const SizedBox(width: 12),
+                      const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'FabricHub',
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.5,
+                              color: AppTheme.textPrimary,
+                            ),
+                          ),
+                          Text(
+                            'Wholesale & Mill Textile Marketplace',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppTheme.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 22),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: SvgPicture.asset(
+                      'assets/svg/marketplace_hero.svg',
+                      height: 132,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  const Text(
+                    'Select Your Workspace',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Choose a role to browse textiles, manage mill listings, or review catalog submissions.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _WorkspaceCard(
+                    svgAsset: 'assets/svg/role_customer.svg',
+                    title: 'Customer Portal',
+                    subtitle:
+                        'Browse verified fabrics, filter by material, and send quote enquiries.',
+                    badge: 'Buyer',
+                    onTap: () => _openWorkspace(context, 'customer'),
+                  ),
+                  const SizedBox(height: 12),
+                  _WorkspaceCard(
+                    svgAsset: 'assets/svg/role_manufacturer.svg',
+                    title: 'Manufacturer Portal',
+                    subtitle:
+                        'Publish fabric listings, update pricing, and respond to buyer RFQs.',
+                    badge: 'Supplier',
+                    onTap: () => _openWorkspace(context, 'manufacturer'),
+                  ),
+                  const SizedBox(height: 12),
+                  _WorkspaceCard(
+                    svgAsset: 'assets/svg/role_admin.svg',
+                    title: 'Admin Console',
+                    subtitle:
+                        'Approve or reject submitted fabrics and monitor marketplace enquiries.',
+                    badge: 'Operations',
+                    onTap: () => _openWorkspace(context, 'admin'),
+                  ),
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: 12),
-          const Text('Demo mode uses local sample data. Changes are not saved to your Laravel database.',
-            textAlign: TextAlign.center, style: TextStyle(color: Colors.black54, fontSize: 12)),
-        ]),
+        ),
       ),
-    ))),
-  );
+    );
+  }
+}
 
-  Widget _roleCard(BuildContext context, IconData icon, String title, String subtitle, VoidCallback onTap) =>
-    Card(margin: const EdgeInsets.only(bottom: 10), child: InkWell(
-      borderRadius: BorderRadius.circular(12), onTap: onTap,
-      child: Padding(padding: const EdgeInsets.all(15), child: Row(children: [
-        CircleAvatar(backgroundColor: const Color(0xFFECE8FF), child: Icon(icon, color: const Color(0xFF6B4EFF))),
-        const SizedBox(width: 13),
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Colors.black54, fontSize: 12)),
-        ])),
-        const Icon(Icons.arrow_forward_ios, size: 16),
-      ])),
-    ));
+class _WorkspaceCard extends StatelessWidget {
+  final String svgAsset;
+  final String title;
+  final String subtitle;
+  final String badge;
+  final VoidCallback onTap;
+
+  const _WorkspaceCard({
+    required this.svgAsset,
+    required this.title,
+    required this.subtitle,
+    required this.badge,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              SvgPicture.asset(svgAsset, width: 48, height: 48),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppTheme.primarySoft,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            badge,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: AppTheme.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

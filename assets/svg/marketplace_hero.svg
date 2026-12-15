@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" fill="none">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="400" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="55%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#ECFEFF"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="40" y1="20" x2="360" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="rollA" x1="250" y1="26" x2="340" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="rollB" x1="286" y1="44" x2="368" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="140" rx="20" fill="url(#heroBg)"/>
+  <path d="M0 98C64 68 128 118 198 88C268 58 326 96 400 70V140H0V98Z" fill="url(#wave1)"/>
+  <path d="M0 114C86 92 154 128 242 104C310 86 356 112 400 98V140H0V114Z" fill="#4F46E5" fill-opacity="0.08"/>
+  <!-- Woven grid accent -->
+  <g stroke="#6366F1" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="24" y1="26" x2="116" y2="26"/>
+    <line x1="24" y1="38" x2="116" y2="38"/>
+    <line x1="24" y1="50" x2="116" y2="50"/>
+    <line x1="36" y1="16" x2="36" y2="62"/>
+    <line x1="56" y1="16" x2="56" y2="62"/>
+    <line x1="76" y1="16" x2="76" y2="62"/>
+    <line x1="96" y1="16" x2="96" y2="62"/>
+  </g>
+  <!-- Stylized fabric rolls -->
+  <rect x="248" y="28" width="84" height="72" rx="14" fill="url(#rollA)"/>
+  <ellipse cx="248" cy="64" rx="12" ry="36" fill="#C7D2FE"/>
+  <ellipse cx="248" cy="64" rx="5" ry="18" fill="#4338CA"/>
+  <rect x="286" y="54" width="82" height="58" rx="12" fill="url(#rollB)"/>
+  <ellipse cx="286" cy="83" rx="10" ry="29" fill="#BAE6FD"/>
+  <ellipse cx="286" cy="83" rx="4" ry="14" fill="#0369A1"/>
+  <circle cx="190" cy="36" r="6" fill="#A5B4FC" fill-opacity="0.65"/>
+  <circle cx="212" cy="24" r="3.5" fill="#7C3AED" fill-opacity="0.45"/>
+</svg>

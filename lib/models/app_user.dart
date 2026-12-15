@@ -3,13 +3,24 @@ class AppUser {
   final String name;
   final String email;
   final String role;
+  final String organization;
 
-  const AppUser({required this.id, required this.name, required this.email, required this.role});
+  const AppUser({
+    required this.id,
+    required this.name,
+    required this.email,
+    required this.role,
+    required this.organization,
+  });
 
-  factory AppUser.fromJson(Map<String, dynamic> json) => AppUser(
-    id: int.tryParse('${json['id']}') ?? 0,
-    name: '${json['name'] ?? ''}',
-    email: '${json['email'] ?? ''}',
-    role: '${json['role'] ?? 'customer'}',
-  );
+  String get roleLabel {
+    switch (role) {
+      case 'manufacturer':
+        return 'Manufacturer';
+      case 'admin':
+        return 'Administrator';
+      default:
+        return 'Buyer';
+    }
+  }
 }
